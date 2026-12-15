@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
-import { useLink } from '../useLink';
+import { useLink } from '../hooks';
 import LinkProvider from './LinkProvider';
 
 type DummyLinkProps = {
