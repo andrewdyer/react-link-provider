@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import type * as React from 'react';
 
 import { AnchorLink } from '../../components';
-import { LinkContext } from '../../LinkContext';
+import { LinkContext } from '../../contexts';
 
 /**
  * Returns the link component registered by the nearest {@link LinkProvider},

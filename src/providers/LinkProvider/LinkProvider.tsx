@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import type * as React from 'react';
 
-import { LinkContext } from '../LinkContext';
-import type { LinkComponent } from '../types';
+import { LinkContext } from '../../contexts';
+import type { LinkComponent } from '../../types';
 
 export type LinkProviderProps = {
   LinkComponent: LinkComponent;
