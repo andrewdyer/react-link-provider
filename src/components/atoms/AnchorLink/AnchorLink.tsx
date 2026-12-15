@@ -2,8 +2,12 @@ import type * as React from 'react';
 
 /**
  * Describes the props accepted by AnchorLink.
+ *
+ * @remarks
+ * Every native anchor prop is accepted, including `ref`, except `href`, which
+ * comes from {@link AnchorLinkProps.to}.
  */
-export type AnchorLinkProps = {
+export type AnchorLinkProps = Omit<React.ComponentPropsWithRef<'a'>, 'href'> & {
   /** The destination, rendered as the anchor's `href`. */
   to: string;
   /** The link's content. When omitted, the anchor renders empty. */
@@ -15,8 +19,8 @@ export type AnchorLinkProps = {
  * {@link LinkProvider} is present.
  *
  * @remarks
- * Any other props, such as `className` or `aria-current`, are passed through
- * to the anchor. The component is defined once, at module level, so every call
+ * Its other props, such as `className`, `aria-current` or `ref`, are passed
+ * through to the anchor. The component is defined once, at module level, so every call
  * to {@link useLink} returns the same component and React keeps the rendered
  * anchor mounted across re-renders.
  */

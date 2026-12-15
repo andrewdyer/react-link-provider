@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 
 import AnchorLink from './AnchorLink';
 
@@ -13,10 +14,8 @@ describe('AnchorLink', () => {
   });
 
   it('should pass other props through to the anchor', () => {
-    const props = { className: 'link', 'aria-current': 'page' };
-
     render(
-      <AnchorLink to="/about" {...props}>
+      <AnchorLink to="/about" className="link" aria-current="page">
         About
       </AnchorLink>
     );
@@ -24,5 +23,17 @@ describe('AnchorLink', () => {
     const link = screen.getByRole('link', { name: 'About' });
     expect(link).toHaveClass('link');
     expect(link).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('should attach a ref to the anchor', () => {
+    const ref = createRef<HTMLAnchorElement>();
+
+    render(
+      <AnchorLink to="/about" ref={ref}>
+        About
+      </AnchorLink>
+    );
+
+    expect(ref.current).toBe(screen.getByRole('link', { name: 'About' }));
   });
 });
