@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render, renderHook, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
-import { LinkProvider } from '../LinkProvider';
 import useLink from './useLink';
+import { LinkProvider } from '../../LinkProvider';
 
 type DummyLinkProps = {
   children: ReactNode;
@@ -47,5 +47,27 @@ describe('useLink', () => {
     expect(link).toBeInTheDocument();
     expect(link.tagName).toBe('A');
     expect(link).toHaveAttribute('href', '/default');
+  });
+
+  it('should return the same fallback on every call when no provider is used', () => {
+    const { result, rerender } = renderHook(() => useLink());
+    const first = result.current;
+
+    rerender();
+
+    expect(result.current).toBe(first);
+  });
+
+  it('should keep the fallback anchor mounted when its parent re-renders', () => {
+    const { rerender } = render(
+      <TestComponent to="/default">Default</TestComponent>
+    );
+    const link = screen.getByText('Default');
+    link.focus();
+
+    rerender(<TestComponent to="/default">Default</TestComponent>);
+
+    expect(screen.getByText('Default')).toBe(link);
+    expect(link).toHaveFocus();
   });
 });

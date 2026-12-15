@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 
 import LinkProvider from './LinkProvider';
-import { useLink } from '../useLink';
+import { useLink } from '../hooks';
 
 interface RouterLinkProps {
   to: string;
