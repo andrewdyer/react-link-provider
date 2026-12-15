@@ -2,7 +2,7 @@ import { render, renderHook, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
 import useLink from './useLink';
-import { LinkProvider } from '../../LinkProvider';
+import { LinkProvider } from '../../providers';
 
 type DummyLinkProps = {
   children: ReactNode;
